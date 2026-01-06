@@ -6,9 +6,13 @@ import Navbar from 'react-bootstrap/Navbar';
 import NavDropdown from 'react-bootstrap/NavDropdown';
 import { Link } from 'react-router';
 
+
+import { use } from 'react';
+import { useSelector } from 'react-redux';
 function CustomNavbar() {
+  const count = useSelector((state)=>state.cart.recipes.length)
   return (
-    <Navbar expand="lg" className="bg-body-tertiary">
+    <Navbar expand="lg" className="bg-body-tertiary" fixed='top'>
       <Container fluid>
        <Link to="/"> <Navbar.Brand><img style={{width:"50px",height:"40px"}} src="https://png.pngtree.com/template/20200704/ourmid/pngtree-restaurant-logo-design-vector-template-image_388753.jpg"/></Navbar.Brand></Link>
         <Navbar.Toggle aria-controls="navbarScroll" />
@@ -19,7 +23,7 @@ function CustomNavbar() {
             navbarScroll
           >
            <Link to="/">Home</Link> 
-            <Nav.Link >Link</Nav.Link>
+           <Link to="/cart">cart {count}</Link> 
             <NavDropdown title="Link" id="navbarScrollingDropdown">
               <NavDropdown.Item href="#action3">Action</NavDropdown.Item>
               <NavDropdown.Item href="#action4">

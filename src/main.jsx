@@ -9,17 +9,27 @@ import Home from './App.jsx';
 import NotFound from './components/Notfound.jsx';
 import { BrowserRouter, Routes, Route } from "react-router";
 import Recipe from './components/Recipe.jsx';
+import { Provider } from 'react-redux'
+import { store } from './kukkatpallystore/swiggy.jsx';
+import Cart from './components/cart.jsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
+      <Provider store={store}>
       <BrowserRouter>
+    
+
+     
     <Routes>
       <Route path="/" element={<Home />} />
-      <Route path="/:id" element={<Recipe />} />
+      <Route path="/:id" element={<Recipe/>} />
+      <Route path="/cart" element={<Cart/>} />
       <Route path="*" element={<NotFound />} />
       
     </Routes>
+   
   </BrowserRouter>,
+      </Provider>
 
   </StrictMode>,
 )
