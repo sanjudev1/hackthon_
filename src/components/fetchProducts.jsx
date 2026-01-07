@@ -4,21 +4,14 @@ import { CustomSpinner } from "./customSpinner";
 import { Link } from "react-router";
 import { useSelector, useDispatch } from 'react-redux'
 import { increment } from "../swiggyproducts/recipe";
+import useFetch from "../customhooks/useFetch";
 
 function GetRecipes(){
-    const [recipes,setrecipes]=useState("")
-      const dispatch = useDispatch()
-    useEffect(()=>{
-        fetch('https://dummyjson.com/recipes')
-        .then(res => res.json())
-        .then((response)=>{
-            setrecipes(response.recipes)
-        });
-            },[])
-
+          const {data,loading}=useFetch("https://dummyjson.com/recipes")
+          const dispatch= useDispatch()
     return(<>
-      {recipes.length>0?<div style={{display:"flex",flexWrap:"wrap"}}>
-      {recipes.map(each=><div style={{display:"flex",flexDirection:"column"}}><Link to={`/${each.id}`}><img src={each.image} style={{width:"300px"}}/></Link><button onClick={()=>{dispatch(increment(each))}}>add</button></div>)}
+      {data.recipes?<div style={{display:"flex",flexWrap:"wrap"}}>
+      {data.recipes.map(each=><div style={{display:"flex",flexDirection:"column"}}><Link to={`/${each.id}`}><img loading="lazy" src={each.image} style={{width:"300px"}}/></Link><button onClick={()=>{dispatch(increment(each))}}>add</button></div>)}
       </div>:<CustomSpinner/>}
     </>)
 }

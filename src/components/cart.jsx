@@ -1,12 +1,23 @@
 import { useSelector, useDispatch } from 'react-redux'
 import CustomNavbar from './CustomNavbar'
 import { decrement, increment } from '../swiggyproducts/recipe'
+import { useNavigate } from 'react-router'
+import { useEffect } from 'react'
+
 function Cart(){
+     let navigate=useNavigate()
+
     let cartproducts=useSelector((state)=>{
         console.log(state)
         return state.cart.recipes
     })
+    useEffect(()=>{
+        if(cartproducts.length<=0){
+    navigate("/")
+   }
+    },[])
     let dispatch=useDispatch()
+
     // update ==>usedispatch use cheyali
     // accces ==> useSelector
     return(<>
